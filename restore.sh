@@ -66,6 +66,8 @@ chown -R "$USER_NAME:$USER_GROUP" \
     "$USER_HOME/.config/bspwm" "$USER_HOME/.config/sxhkd" \
     "$USER_HOME/.config/kitty" "$USER_HOME/.config/polybar" \
     "$USER_HOME/.config/bin"
+# powerlevel10k clonat com a root impedeix "git pull" (dubious ownership)
+[ -d "$USER_HOME/powerlevel10k" ] && chown -R "$USER_NAME:$USER_GROUP" "$USER_HOME/powerlevel10k"
 
 # --- 2. Configuració de l'usuari ---------------------------------------------
 log "Desplegant la configuració a $USER_HOME"
