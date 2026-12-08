@@ -113,9 +113,10 @@ super + ctrl + shift + space
 #
 
 # move a floating window
-super + shift + {Left,Down,Up,Right}
+# (abans era super + shift + fletxes, que xocava amb "swap" de més amunt)
+super + ctrl + shift + {Left,Down,Up,Right}
 	bspc node -v {-20 0,0 20,0 -20,20 0}
 
 # Custom Resize
 super + alt + {Left,Down,Up,Right}
-	/home/admin/.config/scripts/bspwm_resize {west,south,north,east}
+	~/.config/bspwm/scripts/bspwm_resize {west,south,north,east}

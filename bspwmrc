@@ -16,10 +16,14 @@ bspc rule -a Chromium desktop='^2'
 bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
-vmware-user-suid-wrapper &
-/usr/bin/feh --bg-fill /home/ggomez/Desktop/ggomez/wallpapers/wallhaven-r73je1.png &
-#/usr/bin/feh feh --bg-fill /home/ggomez/Desktop/ggomez/wallpapers/wallhaven-2yx5og.jpg &
-~/.config/polybar/./launch.sh &
-#picom --config ~/.config/picom/picom.conf &
-picom &
-wmname LG3D &
+# Només a màquines virtuals VMware
+command -v vmware-user-suid-wrapper >/dev/null && vmware-user-suid-wrapper &
+
+# Fons de pantalla: ~/.config/bspwm/wallpaper és un enllaç que crea restore.sh
+[ -e "$HOME/.config/bspwm/wallpaper" ] && feh --bg-fill "$HOME/.config/bspwm/wallpaper" &
+
+"$HOME/.config/polybar/launch.sh" &
+pgrep -x picom >/dev/null || picom &
+
+# Necessari per a aplicacions Java (Burp Suite, etc.)
+command -v wmname >/dev/null && wmname LG3D &

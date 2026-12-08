@@ -1,9 +1,10 @@
 #!/bin/sh
+# Mostra la IP de la VPN (tun0) si està connectada
 
-IFACE=$(/usr/sbin/ifconfig | grep tun0 | awk '{print $1}' | tr -d ':')
+IP=$(ip -4 -o addr show dev tun0 2>/dev/null | awk '{split($4, a, "/"); print a[1]; exit}')
 
-if [ "$IFACE" = "tun0" ]; then
-    echo "%{F#1bbf3e}󰆧 %{F#ffffff}$(/usr/sbin/ifconfig tun0 | grep "inet " | awk '{print $2}')%{u-}"
+if [ -n "$IP" ]; then
+    echo "%{F#1bbf3e}󰆧 %{F#ffffff}$IP%{u-}"
 else
     echo "%{F#1bbf3e}󰆧 %{u-} Disconnected"
 fi

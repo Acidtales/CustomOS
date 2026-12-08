@@ -1,9 +1,12 @@
-#!/bin/bash
+#!/bin/sh
+# Mostra l'objectiu definit amb "settarget <ip> <nom>" a la zsh
 
-ip_address=$(/bin/cat /home/ggomez/.config/bin/target | awk '{print $1}')
-machine_name=$(/bin/cat /home/ggomez/.config/bin/target | awk '{print $2}')
+TARGET_FILE="$HOME/.config/bin/target"
+ip_address=""
+machine_name=""
+[ -r "$TARGET_FILE" ] && read -r ip_address machine_name < "$TARGET_FILE"
 
-if [ $ip_address ] && [ $machine_name ]; then
+if [ -n "$ip_address" ] && [ -n "$machine_name" ]; then
     echo "%{F#e51d0b}󰓾 %{F#ffffff}$ip_address%{u-} - $machine_name"
 else
     echo "%{F#e51d0b}󰓾 %{u-}%{F#ffffff} No target"
